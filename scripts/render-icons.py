@@ -4,6 +4,7 @@ Renders game item models to 512x512 PNG icons with transparent background:
 uniform 3/4-top camera, uniform key+fill light, subject fills ~80% of frame.
 Sources are the canonical asset .blend files (NOT FBX re-imports: FBX round
 trip through Blender gives a false color snapshot - see modeler-3d context).
+The T2 bandit items use the textured renders supplied with their model.
 
 Headless run (Blender 5.1.2, ADR-021):
   E:/Programs/Blender/blender.exe -b --factory-startup \
@@ -19,6 +20,7 @@ Adding future items: append to ITEMS below. 'blend' entries need the source
 import bpy
 import math
 import os
+import shutil
 import sys
 import numpy as np
 from mathutils import Vector, Matrix
@@ -31,7 +33,7 @@ VIEW_DIR = Vector((0.8, 0.8, 0.7)).normalized()   # camera sits here (3/4 top)
 # Torso pieces are authored in T-pose (2 m arm span) - as an icon that reads
 # as a "glider" with a tiny jacket, so for the RENDER ONLY the arms are posed
 # down at the shoulder joints (source assets untouched).
-POSE_ARMS = {'armor_t1_torso', 'armor_t2_torso', 'armor_t3_torso'}
+POSE_ARMS = {'armor_t1_torso', 'armor_t3_torso'}
 ARM_DOWN_DEG = 68     # from T-pose horizontal; hands end ~22 deg off vertical
 SHOULDER_BONES = (('L_Shoulder', 1), ('R_Arm', -1))   # (bone, rotation sign)
 
@@ -41,14 +43,12 @@ SHOULDER_BONES = (('L_Shoulder', 1), ('R_Arm', -1))   # (bone, rotation sign)
 # untouched). T1/T3 heads are a dup of the base head (134 faces: 60 skin
 # #C89A7A + 70 hair #4A3826 + 4 brows #2B2823) with gear appended after, so
 # hair color is restricted to that prefix (the T1 cap reuses the same brown).
-# T2 balaclava IS the repainted head - only the eye-slit skin goes.
 DUMMY_PREFIX = 134
 STRIP = {   # item -> [(hex, max_face_index or None), ...]
     # T1: brown cap ear flaps (gear faces in the hair color) read as hair
     # locks without the head - cut ALL #4A3826, Rinat acceptance 08-02
     'armor_t1_head': [('#C89A7A', None), ('#2B2823', None),
                       ('#4A3826', None)],
-    'armor_t2_head': [('#7A4A32', None)],
     'armor_t3_head': [('#C89A7A', None), ('#2B2823', None),
                       ('#4A3826', DUMMY_PREFIX)],
 }
@@ -56,6 +56,7 @@ STRIP = {   # item -> [(hex, max_face_index or None), ...]
 A = 'E:/game-dev-team/assets/'
 WW = A + 'armor_wearables/_work/wearables_work.blend'
 WT = A + 'armor_wearables/_work/wearables_t2t3.blend'
+BANDIT_ICONS = A + 'armor_t2_bandit/icons/'
 
 # name -> (kind, source, object, yaw_deg)
 # yaw turns the item so its front faces the camera quadrant (+X+Y):
@@ -77,9 +78,9 @@ ITEMS = {
     'armor_t1_head':  ('blend', WW, 'SK_Armor_T1_Head', 180),
     'armor_t1_torso': ('blend', WW, 'SK_Armor_T1_Torso', 180),
     'armor_t1_legs':  ('blend', WW, 'SK_Armor_T1_Legs', 180),
-    'armor_t2_head':  ('blend', WT, 'SK_Armor_T2_Head', 180),
-    'armor_t2_torso': ('blend', WT, 'SK_Armor_T2_Torso', 180),
-    'armor_t2_legs':  ('blend', WT, 'SK_Armor_T2_Legs', 180),
+    'armor_t2_head':  ('rendered', BANDIT_ICONS + 'armor_t2_head.png', None, 0),
+    'armor_t2_torso': ('rendered', BANDIT_ICONS + 'armor_t2_torso.png', None, 0),
+    'armor_t2_legs':  ('rendered', BANDIT_ICONS + 'armor_t2_legs.png', None, 0),
     'armor_t3_head':  ('blend', WT, 'SK_Armor_T3_Head', 180),
     'armor_t3_torso': ('blend', WT, 'SK_Armor_T3_Torso', 180),
     'armor_t3_legs':  ('blend', WT, 'SK_Armor_T3_Legs', 180),
@@ -253,6 +254,10 @@ def frame_camera(cam, ob):
 
 def render_icon(name):
     kind, source, obname, yaw = ITEMS[name]
+    path = OUT_DIR + name + '.png'
+    if kind == 'rendered':
+        shutil.copyfile(source, path)
+        return path
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc, cam = setup_stand()
     rig = None
@@ -272,7 +277,6 @@ def render_icon(name):
     ob.data.materials.clear()
     ob.data.materials.append(mat)
     frame_camera(cam, ob)
-    path = OUT_DIR + name + '.png'
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
     return path
