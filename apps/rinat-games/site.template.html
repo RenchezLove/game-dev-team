@@ -252,7 +252,7 @@ function run(on){
 }
 function jump(n){run(false);display(n)}
 function openGallery(g){
- const v=g.versions[locale];slides=v.slides;
+ const v=g.versions[locale];slides=g.slides||v.slides;
  $('#modalName').textContent=v.name;dialog.classList.toggle('vertical',g.id==='orbital-run');
  track.replaceChildren(...slides.map((_,i)=>{
   const b=document.createElement('button');b.setAttribute('aria-label',t.frame+' '+(i+1));b.onclick=()=>jump(i);return b;

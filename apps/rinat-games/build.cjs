@@ -9,17 +9,30 @@ const asset=f=>data(path.join(src,f));
 const fonts=['manrope','oswald','russoone'];
 const pkg=['contrarysurvivor','orbitalrun','dustlinerally'];
 const sources=['marevo','orbital-run','dustline-rally'];
+const marevoDir=path.join(src,'marevo-rustore');
+const marevo=JSON.parse(load(path.join(marevoDir,'source.json')));
+if(marevo.listing!=='https://www.rustore.ru/catalog/app/com.renchezlove.contrarysurvivor' ||
+   marevo.records.length!==10 || new Set(marevo.records.map(s=>s.sha256)).size!==10)
+ throw Error('Expected the ten published Marevo screenshots from RuStore');
+const marevoSlides=marevo.records.map(({file,sha256},i)=>{
+ if(file!==String(i+1).padStart(2,'0')+'.jpg')throw Error('Incorrect Marevo slide order');
+ const f=path.join(marevoDir,file);
+ if(require('node:crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex')!==sha256)
+  throw Error('Incorrect Marevo slide '+file);
+ return data(f);
+});
 const games=sources.map((dir,i)=>{
  const versions={};
  for(const locale of ['ru','en','zh-Hans']){
   const meta=JSON.parse(load(path.join(ag,dir,'listing-'+locale+'.json')));
   if(meta.packageName!=='com.renchezlove.'+pkg[i]) throw Error('Package mismatch');
   const shots=path.join(ag,dir,locale);
-  versions[locale]={name:meta.name,description:meta.description.split('\n\n').slice(0,2),
-   slides:fs.readdirSync(shots).filter(s=>/^\d\d\.jpg$/.test(s)).sort().map(f=>data(path.join(shots,f)))};
+  versions[locale]={name:meta.name,description:meta.description.split('\n\n').slice(0,2)};
+  if(dir==='marevo')continue;
+  versions[locale].slides=fs.readdirSync(shots).filter(s=>/^\d\d\.jpg$/.test(s)).sort().map(f=>data(path.join(shots,f)));
   if(versions[locale].slides.length<3)throw Error('Missing game screens');
  }
- return {id:dir,versions,store:i===2?null:'https://www.rustore.ru/catalog/app/com.renchezlove.'+pkg[i],
+ return {id:dir,versions,slides:dir==='marevo'?marevoSlides:undefined,store:i===2?null:'https://www.rustore.ru/catalog/app/com.renchezlove.'+pkg[i],
   telegram:['marevogame','OrbitalRunGame',null][i], policy:'https://renchezlove.github.io/marevo/'+['','orbital-run/','rally/'][i]};
 });
 const args={
