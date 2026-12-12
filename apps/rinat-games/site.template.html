@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090c0e"><meta name="color-scheme" content="dark">
+<meta name="description" content="Игры Рината Гусева для Android. Марево, Orbital Run и Ралли пустошей. Скриншоты, загрузка и связь с разработчиком.">
+<title>Ринат Гусев — Игры для Android</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090c0e'/%3E%3Cpath d='M5 11h30q16 0 16 15 0 12-10 14l12 14H40L24 32h10q6 0 6-5t-6-5H11zM8 31h11v22H8z' fill='white'/%3E%3Cpath fill='%2300eef1' d='M3 11h13l39 44H42z'/%3E%3C/svg%3E">
+<!-- @@licenses@@ -->
+<style>
+@@fonts@@
+:root{color-scheme:dark;--cyan:#16ebed;--lime:#d8ff00;--paper:#f6f7f8;--line:#ffffff22;font-family:manrope,Arial,sans-serif;background:#080b0e;color:var(--paper);font-weight:550;scroll-behavior:smooth;scroll-padding-top:24px}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:radial-gradient(ellipse at 48% -4%,#0d191e 0%,transparent 55%);min-height:100vh}
+button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:none;background:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+svg{display:block;width:1.28em;height:1.28em;flex:none}
+.wrap{width:min(1100px,93%);margin:auto}
+header,footer,.languages,.row,.pill,.assist,.contact,.caption,.identity,.arrowline{display:flex;align-items:center}
+header,footer,.caption,.arrowline{justify-content:space-between}
+header{padding:27px 0 25px;gap:12px}
+.brand{width:clamp(195px,36%,342px);display:flex;align-items:center;gap:4%;mix-blend-mode:screen;flex:none}
+.brand i{display:block;background-image:url("@@logo@@");background-repeat:no-repeat;filter:contrast(1.11)}
+/* The two viewports show only the original RG and lettering, from studio_intro.png. */
+.symbol{width:25%;aspect-ratio:404/242;background-size:232.921% auto;background-position:51.77% 36.01%}
+.lettering{width:71%;aspect-ratio:822/143;background-size:114.477% auto;background-position:53% 50%}
+.assist,.languages{gap:20px}
+.languages{gap:4px;font-size:14px;font-weight:800}
+.languages button{min-width:40px;height:40px;position:relative;color:#9ba3a9;transition:color .2s}
+.languages button[aria-pressed=true]{color:white}
+.languages button[aria-pressed=true]:after{content:'';position:absolute;bottom:2px;left:25%;width:50%;height:2px;background:var(--cyan)}
+.assist a{border-left:1px solid var(--line);padding-left:22px;gap:10px;font-size:14px;font-weight:750}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;container-type:inline-size;background:#131819;aspect-ratio:1.8}
+.card:first-child{grid-column:1/-1;aspect-ratio:3.26}
+.card:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff1a;pointer-events:none;z-index:3}
+.scenery,.vignette,.field,.hit{position:absolute;inset:0}
+.scenery{background-image:url("@@covers@@");background-size:100% auto;transform:scale(1.025);transform-origin:70% 50%;transition:transform .65s cubic-bezier(.15,.55,.3,1)}
+.marevo .scenery{background-position:center 6.1%}
+.orbital-run .scenery{background-position:center 50%}
+.dustline-rally .scenery{background-position:center 100%}
+.vignette{background:linear-gradient(90deg,rgba(8,10,14,.77),rgba(7,8,11,.42) 36%,transparent 63%),linear-gradient(0deg,#06080994,transparent 35%);pointer-events:none}
+.marevo .vignette{background:linear-gradient(90deg,#090b0dec,#101112a6 28%,transparent 61%),linear-gradient(0deg,#080b0f99,transparent 40%)}
+.field{pointer-events:none;opacity:.72}
+.field i{position:absolute;border-radius:50%;background:#ffa542;box-shadow:0 0 6px currentColor;color:#ff731d;animation:drift 7s linear infinite;opacity:0}
+.orbital-run .field i{color:#59e7ff;background:#b8ffff;animation-name:stars}
+@keyframes drift{0%{transform:translate(0,10px);opacity:0}25%,65%{opacity:.9}100%{opacity:0;transform:translate(38px,-83px)}}
+@keyframes stars{0%,100%{opacity:.1}50%{opacity:1}}
+.hit{width:100%;height:100%;border-radius:inherit}
+.hit:focus-visible{outline-offset:-4px}
+.content{position:absolute;inset:auto 5.2% 8.2%;pointer-events:none}
+.marevo .content{inset:auto 4% 11%}
+.title{font-family:oswald,Impact,sans-serif;font-weight:700;font-size:9cqw;letter-spacing:-.043em;line-height:1;text-transform:uppercase;transform:skewX(-11deg);transform-origin:0 100%;width:fit-content;color:#fff4da;text-shadow:0 3px 7px #0007}
+.title span{display:block;position:relative}
+
+.marevo .title{font-size:9cqw;letter-spacing:-.047em;transform:skewX(-8deg) scaleX(.95)}
+.orbital-run .title{font:400 8.9cqw/.86 russoone,Impact,sans-serif;letter-spacing:-.052em;transform:skewX(-16deg) scaleX(1.04)}
+.orbital-run .title b{display:inline-block;width:3.9cqw;height:5.7cqw;transform:skewX(-15deg);margin-left:1.4cqw;border-left:1.55cqw solid #ff6808;border-right:1.55cqw solid #ff6808}
+.dustline-rally .title{font-size:9.25cqw;line-height:.98;transform:skewX(-13deg) scaleX(.94)}
+.dustline-rally .title span+span{color:#ffbf26}
+.genre{font-size:3.3cqw;font-weight:650;margin:2.1cqw 0 4cqw;letter-spacing:-.025em;line-height:1.2;text-shadow:0 1px 5px #000}
+.marevo .genre{font-size:1.8cqw;margin:1.35cqw 0 2.35cqw}
+.row{gap:2.1cqw;font-size:3.45cqw;--h:8.9cqw}
+.marevo .row{gap:1.15cqw;--h:4.7cqw;font-size:1.7cqw}
+.pill,.contact,.circle{pointer-events:auto;justify-content:center;transition:background .22s,transform .25s,color .22s,border-color .2s}
+.pill,.contact{padding:0 1.12em;height:var(--h);gap:.6em;border-radius:100px;font-weight:800;letter-spacing:-.02em}
+.download{background:var(--lime);color:#0a0c0c}
+.download svg{stroke-width:2.5}
+.circle{width:var(--h);height:var(--h);border-radius:50%;background:#04080a8a;border:1.4px solid #ffffffbd;display:grid;place-items:center;color:#fff;backdrop-filter:blur(7px)}
+.play{margin-left:auto}
+.play svg{width:1.08em;height:1.08em;margin-left:.1em}
+.soon{color:#fff;border:1px solid #ffffffa6;background:#0d0e0e85;cursor:pointer}
+.soon:before{content:'';width:.54em;aspect-ratio:1;border-radius:50%;background:#ffb61d;box-shadow:0 0 .7em #ffae0077}
+#author{display:grid;grid-template-columns:clamp(155px,21%,212px) 1fr;gap:12px clamp(24px,4vw,48px);align-items:center;margin-top:40px;padding:38px 0 40px;border-top:1px solid var(--line)}
+#author img{grid-row:1/4;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:18%;box-shadow:0 2px 30px #0005}
+.identity{gap:7px;align-items:start;flex-direction:column}
+.identity small{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);font-weight:800}
+h2{font-size:clamp(25px,3.2vw,38px);line-height:1.11;font-weight:800;letter-spacing:-.04em}
+.bio{max-width:730px;color:#c5ccd0;font-size:clamp(15px,1.42vw,17px);line-height:1.6}
+.bio p+p{margin-top:.65em}
+.contact{gap:10px;font-size:15px;width:fit-content;font-weight:750;padding:0;height:40px;color:var(--cyan)}
+.contact svg:last-child{width:16px}
+footer{padding:22px 0 30px;font-size:13px;border-top:1px solid var(--line);color:#a7afb4;gap:14px;flex-wrap:wrap}
+footer a,.assist a{display:flex;align-items:center;gap:8px}
+dialog{background:#101518;color:white;border:1px solid var(--line);border-radius:22px;width:min(820px,94%);padding:0;max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#020408e8;backdrop-filter:blur(10px)}
+body:has(dialog[open]){overflow:hidden}
+.caption{position:sticky;top:0;padding:13px 20px;gap:12px;background:#101518;z-index:4}
+.caption strong{font-size:clamp(18px,4.7vw,23px);font-weight:800}
+.caption button{--h:38px;border-color:#ffffff30}
+.stage{height:min(50dvh,480px);position:relative;display:grid;place-items:center;touch-action:pan-y;background:black;overflow:hidden}
+.stage img{position:absolute;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.controls{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0}
+.controls button{--h:38px;border-color:#ffffff36}
+.track{display:flex;gap:4px;width:min(42vw,230px)}
+.track button{height:36px;flex:1}
+.track button:after{content:'';display:block;height:4px;border-radius:3px;background:#586169}
+.track .active:after{background:var(--cyan)}
+.about{margin:0 6% 4%;font-size:15px;line-height:1.55;color:#c9d1d6}
+.about p+p{margin-top:10px}
+.about .row{--h:44px;font-size:15px;gap:12px;margin:17px 0;flex-wrap:wrap}
+.policy{display:inline-block;margin-top:8px;color:#bbc4cd;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+:lang(zh) .title:not(.orbital-run *){font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-weight:950;letter-spacing:-.05em}
+@media (hover:hover){
+ .card:hover .scenery{transform:scale(1.059) translate(var(--dx,0px),var(--dy,0px))}
+ .circle:hover,.soon:hover{background:#f5fbff;color:#101212;border-color:transparent;transform:translateY(-2px)}
+ .download:hover{background:#edff66;transform:translateY(-2px)}
+ .contact:hover,footer a:hover,.assist a:hover,.languages button:hover,.policy:hover{color:white}
+}
+@media(max-width:950px) and (min-width:741px){
+ .card:first-child{aspect-ratio:2.85}.marevo .scenery{background-position:center 6%}.marevo .row{font-size:2cqw;--h:5.7cqw}
+ .row{--h:10cqw;font-size:3.75cqw}.games{gap:12px}
+}
+@media(max-width:740px){
+ .wrap{width:min(96%,540px)}
+ header{padding:22px 2.7% 21px;gap:5px}
+ .brand{width:64%;max-width:316px}
+ .assist a{display:none}.languages{gap:0;font-size:clamp(11px,3.3vw,15px)}
+ .languages button{min-width:clamp(30px,8.35vw,41px)}
+ .games{grid-template-columns:1fr;gap:clamp(9px,2.1vw,14px)}
+ .card,.card:first-child{border-radius:clamp(14px,4.1vw,22px);aspect-ratio:1.71}
+ .scenery{background-size:106.3% auto;background-position-x:53%!important}
+ .marevo .scenery{background-position-y:0}
+ .content,.marevo .content{inset:auto 4.65% 7.35%}
+ .marevo .title{font-size:12.9cqw;transform:skewX(-7deg) scaleX(.89)}
+ .marevo .genre,.genre{margin:2.3cqw 0 4.1cqw;font-size:3.65cqw}
+ .row,.marevo .row{font-size:3.95cqw;gap:2.35cqw;--h:max(36px,9.97cqw)}
+ .pill{padding:0 1.02em}
+ .orbital-run .title{font-size:9.35cqw}
+ .dustline-rally .title{font-size:9.55cqw}
+ .marevo .vignette{background:linear-gradient(90deg,#090b0dcc,transparent 66%),linear-gradient(0deg,#080b0fa6,transparent 57%)}
+ #author{margin:24px 2.7% 0;padding:27px 0 20px;grid-template-columns:24% 1fr;gap:18px 5%}
+ #author img{grid-row:1}.identity small{font-size:10px}
+ .bio{grid-column:1/-1;font-size:15px}.contact{grid-column:1/-1}
+ footer{margin:0 2.7%;font-size:12px}
+ .stage{height:clamp(180px,52vw,42dvh)}
+ .vertical .stage{height:min(53dvh,110vw)}
+ .caption{padding:11px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+<header>
+<h1 class="brand" aria-label="Rinat Gusev — Game Developer"><i class="symbol"></i><i class="lettering"></i></h1>
+<div class="assist"><nav class="languages"><button data-lang="ru" lang="ru">RU</button><button data-lang="en" lang="en">EN</button><button data-lang="zh-Hans" lang="zh-Hans">中文</button></nav><a href="#author"></a></div>
+</header>
+<main><section class="games"></section>
+<section id="author"><img src="@@portrait@@" width="300" height="300" alt=""><div class="identity"><small></small><h2></h2></div>
+<div class="bio"></div><a class="contact" href="https://t.me/Rinat_Gamedev" target="_blank" rel="noopener noreferrer"></a></section></main>
+<footer><span>© 2026 Rinat Gusev</span><a href="https://t.me/Rinat_Gamedev" target="_blank" rel="noopener noreferrer">@Rinat_Gamedev</a></footer>
+</div>
+<dialog aria-labelledby="modalName">
+<div class="caption"><strong id="modalName"></strong><button class="circle" id="close"></button></div>
+<div class="stage"><img id="shot" alt="" draggable="false"></div>
+<div class="controls"><button id="prev" class="circle"></button><div class="track"></div><button id="next" class="circle"></button><button id="pause" class="circle"></button></div>
+<div class="about"></div>
+</dialog>
+<script>
+'use strict';
+const games=@@games@@;
+const copy={
+ ru:{
+  page:'Ринат Гусев — Игры для Android',lang:'Язык',games:'Игры',author:'Об авторе',name:'Ринат Гусев',role:'Инди-разработчик',
+  bio:['Привет! Я делаю игры для Android на Unreal Engine. Мне всегда интересно, как вы их проходите. Куда вы первым делом отправились в «Мареве»? До какой волны добрались в Orbital Run?',
+       'Расскажите, что вам запомнилось и чего не хватило. Если хотите поработать вместе или вложиться в развитие одной из игр, напишите мне. Обсудим вашу идею лично.'],
+  contact:'Написать в Telegram',genre:['RPG на выживание','Космическая аркада','Гонки на выживание'],rally:['Ралли','пустошей'],
+  download:'Скачать',soon:'Скоро',view:'Скриншоты',close:'Закрыть',prev:'Предыдущий кадр',next:'Следующий кадр',pause:'Пауза',resume:'Слайд-шоу',policy:'Политика конфиденциальности',frame:'Кадр'
+ },
+ en:{
+  page:'Rinat Gusev — Android Games',lang:'Language',games:'Games',author:'About me',name:'Rinat Gusev',role:'Indie game developer',
+  bio:['Hi! I make Android games with Unreal Engine. My favourite part is hearing how you play them. Where did you go first in Marevo? How many waves did you survive in Orbital Run?',
+       'Tell me what stayed with you and what you wish you could have done. If you’d like to work together or invest in one of my games, I’d love to hear from you, too.'],
+  contact:'Message me on Telegram',genre:['Survival RPG','Space arcade','Survival racing'],rally:['Wasteland','Rally'],
+  download:'Download',soon:'Coming soon',view:'Screenshots',close:'Close',prev:'Previous slide',next:'Next slide',pause:'Pause',resume:'Play slideshow',policy:'Privacy policy',frame:'Slide'
+ },
+ 'zh-Hans':{
+  page:'Rinat Gusev 的安卓游戏',lang:'语言',games:'游戏',author:'关于我',name:'Rinat Gusev',role:'独立游戏开发者',
+  bio:['你好！我用虚幻引擎开发安卓游戏。最让我开心的是听大家讲游戏里的故事。进入《迷雾荒原》后，你先去了哪里？在《Orbital Run》里，你坚持到了第几波？',
+       '欢迎告诉我哪些瞬间让你印象深刻，还有哪些地方可以改进。如果你有兴趣一起开发游戏，或想投资其中一款游戏，也欢迎直接联系我。'],
+  contact:'在 Telegram 上联系我',genre:['生存角色扮演','太空街机','生存竞速'],rally:['荒原','拉力赛'],
+  download:'下载',soon:'即将推出',view:'游戏截图',close:'关闭',prev:'上一张',next:'下一张',pause:'暂停',resume:'自动播放',policy:'隐私政策',frame:'截图'
+ }
+};
+const paths={
+ telegram:'<path fill="currentColor" stroke="none" d="M2.5 10.6 20.7 3c1.1-.4 1.7.2 1.4 1.6l-3.1 15c-.2 1.1-.9 1.4-1.8.8l-5.8-4.3c-.9-.7-.5-1.3.1-1.9l6.1-5.9c.4-.5.1-.7-.4-.4l-8.5 5.4c-.5.3-1 .4-1.6.2L2.5 12q-1.9-.6 0-1.4Z"/>',
+ arrow:'<path d="M5 19 19 5M6 5h13v13"/>',down:'<path d="M6 6l12 12M6 18h12V6"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ play:'<path d="M6 4Q6 2 8 3l13 8q1.6 1 0 2L8 21Q6 22 6 20Z" stroke="none" fill="currentColor"/>',
+ pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+ close:'<path d="M6 6l12 12M6 18 18 6"/>',prev:'<path d="m15 5-7 7 7 7"/>',next:'<path d="m9 5 7 7-7 7"/>'
+};
+const $=s=>document.querySelector(s);
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>';
+const external=' target="_blank" rel="noopener noreferrer"';
+const dialog=$('dialog'),shot=$('#shot'),track=$('.track');
+let locale,t,slides,cur=0,timer;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function label(el,name,ico){
+ el.title=name;el.setAttribute('aria-label',name);el.innerHTML=svg(ico);
+}
+function paragraphs(parent,lines){
+ parent.replaceChildren();
+ for(const text of lines){const p=document.createElement('p');p.textContent=text;parent.append(p)}
+}
+function actions(g){
+ if(!g.store)return '';
+ return '<a class="pill download" href="'+g.store+'"'+external+' aria-label="'+t.download+' · '+g.versions[locale].name+' · RuStore">'+t.download+svg('download')+'</a>'+
+ '<a class="circle" href="https://t.me/'+g.telegram+'"'+external+' aria-label="Telegram · '+g.versions[locale].name+'" title="@'+g.telegram+'">'+svg('telegram')+'</a>';
+}
+function card(g,i){
+ const el=document.createElement('article'),v=g.versions[locale];
+ el.className='card '+g.id;
+ const title=i===0?[v.name]:i===1?['Orbital','Run<b></b>']:t.rally;
+ el.innerHTML='<div class="scenery"></div><div class="vignette"></div><div class="field" aria-hidden="true"></div>'+
+ '<button class="hit" tabindex="-1" aria-label="'+t.view+' · '+v.name+'"></button>'+
+ '<div class="content"><h2 class="title" aria-label="'+v.name+'"><span>'+title.join('</span><span>')+'</span></h2>'+
+ '<p class="genre">'+t.genre[i]+'</p><div class="row">'+(actions(g)||'<button class="pill soon">'+t.soon+'</button>')+
+ '<button class="circle play"></button></div></div>';
+ label(el.querySelector('.play'),t.view+' · '+v.name,'play');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>openGallery(g));
+ const field=el.querySelector('.field');
+ for(let n=0;n<21;n++){
+  const dot=document.createElement('i');
+  dot.style.cssText='left:'+(n*37%98)+'%;top:'+(10+n*23%90)+'%;width:'+(1+n%3*.55)+'px;aspect-ratio:1;animation-delay:-'+(n*1.41%7)+'s';
+  field.append(dot);
+ }
+ return el;
+}
+function render(code){
+ locale=code;t=copy[code];
+ document.documentElement.lang=code;document.title=t.page;
+ $('.languages').setAttribute('aria-label',t.lang);
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===code)));
+ $('.assist a').innerHTML=t.author+svg('down');
+ $('.games').setAttribute('aria-label',t.games);
+ $('.games').replaceChildren(...games.map(card));
+ $('.identity small').textContent=t.role;$('.identity h2').textContent=t.name;
+ paragraphs($('.bio'),t.bio);$('.contact').innerHTML=svg('telegram')+t.contact+svg('arrow');
+ for(const k of ['prev','next','close'])label($('#'+k),t[k],k);
+}
+function display(n){
+ cur=(n+slides.length)%slides.length;
+ shot.src=slides[cur];shot.alt=$('#modalName').textContent+' · '+t.frame+' '+(cur+1)+' / '+slides.length;
+ Array.from(track.children).forEach((el,i)=>{el.classList.toggle('active',i===cur);el.setAttribute('aria-current',String(i===cur))});
+}
+function run(on){
+ clearInterval(timer);timer=on?setInterval(()=>display(cur+1),4200):null;
+ label($('#pause'),on?t.pause:t.resume,on?'pause':'play');
+}
+function jump(n){run(false);display(n)}
+function openGallery(g){
+ const v=g.versions[locale];slides=v.slides;
+ $('#modalName').textContent=v.name;dialog.classList.toggle('vertical',g.id==='orbital-run');
+ track.replaceChildren(...slides.map((_,i)=>{
+  const b=document.createElement('button');b.setAttribute('aria-label',t.frame+' '+(i+1));b.onclick=()=>jump(i);return b;
+ }));
+ const about=$('.about');
+ paragraphs(about,v.description);
+ if(g.store)about.insertAdjacentHTML('beforeend','<div class="row">'+actions(g)+'</div>');
+ about.insertAdjacentHTML('beforeend','<a class="policy" href="'+g.policy+'"'+external+'>'+t.policy+'</a>');
+ display(0);dialog.showModal();dialog.scrollTop=0;run(!reduced.matches);
+}
+$('#close').onclick=()=>dialog.close();dialog.onclose=()=>run(false);
+$('#next').onclick=()=>jump(cur+1);$('#prev').onclick=()=>jump(cur-1);$('#pause').onclick=()=>run(!timer);
+dialog.onclick=e=>{
+ const b=dialog.getBoundingClientRect();
+ if(e.target===dialog&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dialog.close();
+};
+dialog.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(cur+(e.key==='ArrowRight'?1:-1))}
+};
+let startX;
+$('.stage').onpointerdown=e=>{startX=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)};
+$('.stage').onpointerup=e=>{const delta=e.clientX-startX;if(Math.abs(delta)>35)jump(cur+(delta<0?1:-1))};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialog.open)run(false)});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+ render(b.dataset.lang);try{localStorage.setItem('rg.locale',locale)}catch{}
+});
+let chosen;
+try{chosen=localStorage.getItem('rg.locale')}catch{}
+render(Object.hasOwn(copy,chosen)?chosen:/^zh/i.test(navigator.language)?'zh-Hans':/^en/i.test(navigator.language)?'en':'ru');
+</script>
+</body></html>

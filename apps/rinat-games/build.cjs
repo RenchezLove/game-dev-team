@@ -1,0 +1,36 @@
+// Build the offline site without publishing. Run with Node.js from this directory.
+const fs=require('node:fs'),path=require('node:path');
+const out=process.env.RG_OUTPUT||'E:/Publisher/RinatGames';
+const src=path.join(out,'sources');
+const ag=process.env.RG_STORE||'E:/Publisher/AppGallery/2026-12-08';
+const load=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'');
+const data=f=>'data:'+({'.png':'image/png','.jpg':'image/jpeg','.ttf':'font/ttf'}[path.extname(f)])+';base64,'+fs.readFileSync(f).toString('base64');
+const asset=f=>data(path.join(src,f));
+const fonts=['manrope','oswald','russoone'];
+const pkg=['contrarysurvivor','orbitalrun','dustlinerally'];
+const sources=['marevo','orbital-run','dustline-rally'];
+const games=sources.map((dir,i)=>{
+ const versions={};
+ for(const locale of ['ru','en','zh-Hans']){
+  const meta=JSON.parse(load(path.join(ag,dir,'listing-'+locale+'.json')));
+  if(meta.packageName!=='com.renchezlove.'+pkg[i]) throw Error('Package mismatch');
+  const shots=path.join(ag,dir,locale);
+  versions[locale]={name:meta.name,description:meta.description.split('\n\n').slice(0,2),
+   slides:fs.readdirSync(shots).filter(s=>/^\d\d\.jpg$/.test(s)).sort().map(f=>data(path.join(shots,f)))};
+  if(versions[locale].slides.length<3)throw Error('Missing game screens');
+ }
+ return {id:dir,versions,store:i===2?null:'https://www.rustore.ru/catalog/app/com.renchezlove.'+pkg[i],
+  telegram:['marevogame','OrbitalRunGame',null][i], policy:'https://renchezlove.github.io/marevo/'+['','orbital-run/','rally/'][i]};
+});
+const args={
+ fonts:fonts.map((n,i)=>'@font-face{font-family:'+n+';font-display:swap;font-weight:'+['200 800','200 700','400'][i]+';src:url('+asset(n+'.ttf')+') format("truetype")}').join('\n'),
+ licenses:fonts.map(n=>load(path.join(src,n+'.txt'))).join('\n\n').replace(/--/g,'—'),
+ logo:asset('intro.png'),covers:asset('covers.png'),
+ portrait:data(process.env.RG_PHOTO||'E:/Photos/Фото на документы/Мое фото. На документы и куда либо ещё.png'),
+ games:JSON.stringify(games).replace(/</g,'\\u003c')
+};
+const site=load(path.join(__dirname,'site.template.html'))
+ .replace(/@@(\w+)@@/g,(_,k)=>{if(!args[k])throw Error(k);return args[k]});
+const file=path.join(out,'Rinat-Gusev-Games.html');
+fs.writeFileSync(file,site);
+console.log(file,fs.statSync(file).size,'bytes');
