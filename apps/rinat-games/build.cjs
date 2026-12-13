@@ -42,8 +42,13 @@ const args={
  portrait:data(process.env.RG_PHOTO||'E:/Photos/Фото на документы/Мое фото. На документы и куда либо ещё.png'),
  games:JSON.stringify(games).replace(/</g,'\\u003c')
 };
-const site=load(path.join(__dirname,'site.template.html'))
- .replace(/@@(\w+)@@/g,(_,k)=>{if(!args[k])throw Error(k);return args[k]});
-const file=path.join(out,'Rinat-Gusev-Games.html');
-fs.writeFileSync(file,site);
-console.log(file,fs.statSync(file).size,'bytes');
+function render(values){
+ return load(path.join(__dirname,'site.template.html'))
+  .replace(/@@(\w+)@@/g,(_,k)=>{if(!values[k])throw Error(k);return values[k]});
+}
+if(require.main===module){
+ const file=path.join(out,'Rinat-Gusev-Games.html');
+ fs.writeFileSync(file,render(args));
+ console.log(file,fs.statSync(file).size,'bytes');
+}
+module.exports={render,args,out,src,fonts,games};
