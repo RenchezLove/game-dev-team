@@ -10,7 +10,9 @@
 
 ## GitHub Pages
 
-13.12.2026. Ссылка для [профиля Рината](https://t.me/Rinat_Gamedev) — https://renchezlove.github.io/games/. Ринат использует обычный Telegram. Проверка своего профиля через get_me и [конфигурации Telegram](https://core.telegram.org/api/config#about-length-limit-default) подтвердила лимит 70 символов. При подготовке описания учитывать ссылку, эмодзи, пробелы и переносы строк. Перед будущей правкой перепроверить актуальный лимит.
+13.12.2026. В [профиле Рината](https://t.me/Rinat_Gamedev) опубликовано «🎮 Solo Game Developer & Publisher https://renchezlove.github.io/games/». Повторный users.getFullUser подтвердил сохранение ссылки и всех 70 символов, Telegram заменил перенос строки пробелом. На дату проверки аккаунт без Premium. Перед будущей правкой сверить [лимит Telegram](https://core.telegram.org/api/config#about-length-limit-default) и результат после сохранения.
+
+13.12.2026. У трёх игровых каналов по данным premium.getBoostsStatus был уровень 0, до первого уровня требовался один голос каждому. Перед настройкой [историй](https://telegram.org/blog/channel-stories/ru) и [оформления каналов](https://telegram.org/blog/posts-in-stories-and-more/ru) проверять уровень и пороги заново. Подписку и распределение голосов Ринат пока не поручал.
 
 13.12.2026 Ринат поручил опубликовать [сайт](https://renchezlove.github.io/games/) в отдельном [репозитории](https://github.com/RenchezLove/games). Ветка main, корень, первая версия 661fc603. В папке E:\Publisher\RinatGames находится подпапка pages с отдельным Git. Не заменять её репозиторием игры. Изменения в main обновляют публичный сайт.
 
