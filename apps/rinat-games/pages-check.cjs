@@ -32,9 +32,11 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.contact').getAttribute('href'),'https://t.me/Rinat_Gamedev');
    await page.locator('#author img').evaluate(i=>i.decode());
    assert(await page.evaluate(()=>document.fonts.check('700 16px oswald')&&document.fonts.check('400 16px russoone')&&document.fonts.check('600 16px manrope')));
-   for(const selector of ['.symbol','.scenery'])await page.locator(selector).first().evaluate(async el=>{
+   for(const selector of ['.symbol','.scenery'])await page.locator(selector).evaluateAll(els=>Promise.all(els.map(async el=>{
     const i=new Image();i.src=getComputedStyle(el).backgroundImage.slice(5,-2);await i.decode()
-   });
+   })));
+   for(const name of ['marevo','orbital','rally'])assert(requested.has(url+'assets/cover-'+name+'.webp'),name);
+   assert(!requested.has(url+'assets/covers.webp'));
    const capture=name=>page.screenshot({path:path.join(out,(live?'live-':'local-')+name+'.png'),fullPage:true,animations:'disabled'});
    await capture(mobile?'phone':'desktop');
    console.log(url,mobile?'phone':'desktop',await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>[e.name.split('/').pop(),e.transferSize])));

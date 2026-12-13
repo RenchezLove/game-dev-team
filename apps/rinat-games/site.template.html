@@ -36,10 +36,10 @@ header{padding:27px 0 25px;gap:12px}
 .card:first-child{grid-column:1/-1;aspect-ratio:3.26}
 .card:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff1a;pointer-events:none;z-index:3}
 .scenery,.vignette,.field,.hit{position:absolute;inset:0}
-.scenery{background-image:url("@@covers@@");background-size:100% auto;transform:scale(1.025);transform-origin:70% 50%;transition:transform .65s cubic-bezier(.15,.55,.3,1)}
-.marevo .scenery{background-position:center 6.1%}
-.orbital-run .scenery{background-position:center 50%}
-.dustline-rally .scenery{background-position:center 100%}
+.scenery{background-size:cover;background-position:center;transform:scale(1.025);transform-origin:70% 50%;transition:transform .65s cubic-bezier(.15,.55,.3,1)}
+.marevo .scenery{background-image:url("@@marevo@@");background-position:76% 21%}
+.orbital-run .scenery{background-image:url("@@orbital@@");left:16%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.dustline-rally .scenery{background-image:url("@@rally@@")}
 .vignette{background:linear-gradient(90deg,rgba(8,10,14,.77),rgba(7,8,11,.42) 36%,transparent 63%),linear-gradient(0deg,#06080994,transparent 35%);pointer-events:none}
 .marevo .vignette{background:linear-gradient(90deg,#090b0dec,#101112a6 28%,transparent 61%),linear-gradient(0deg,#080b0f99,transparent 40%)}
 .field{pointer-events:none;opacity:.72}
@@ -110,7 +110,7 @@ body:has(dialog[open]){overflow:hidden}
  .contact:hover,footer a:hover,.assist a:hover,.languages button:hover,.policy:hover{color:white}
 }
 @media(max-width:950px) and (min-width:741px){
- .card:first-child{aspect-ratio:2.85}.marevo .scenery{background-position:center 6%}.marevo .row{font-size:2cqw;--h:5.7cqw}
+ .card:first-child{aspect-ratio:2.85}.marevo .row{font-size:2cqw;--h:5.7cqw}
  .row{--h:10cqw;font-size:3.75cqw}.games{gap:12px}
 }
 @media(max-width:740px){
@@ -121,8 +121,7 @@ body:has(dialog[open]){overflow:hidden}
  .languages button{min-width:clamp(30px,8.35vw,41px)}
  .games{grid-template-columns:1fr;gap:clamp(9px,2.1vw,14px)}
  .card,.card:first-child{border-radius:clamp(14px,4.1vw,22px);aspect-ratio:1.71}
- .scenery{background-size:106.3% auto;background-position-x:53%!important}
- .marevo .scenery{background-position-y:0}
+ .marevo .scenery{background-position:22% center}
  .content,.marevo .content{inset:auto 4.65% 7.35%}
  .marevo .title{font-size:12.9cqw;transform:skewX(-7deg) scaleX(.89)}
  .marevo .genre,.genre{margin:2.3cqw 0 4.1cqw;font-size:3.65cqw}

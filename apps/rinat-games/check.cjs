@@ -13,11 +13,11 @@ const out=process.env.RG_OUTPUT||'E:/Publisher/RinatGames';
   await page.goto(pathToFileURL(process.argv[2]||path.join(out,'Rinat-Gusev-Games.html')).href);
   await page.evaluate(()=>document.fonts.ready);
   for(const s of ['.symbol','.lettering','.scenery']){
-   assert(await page.locator(s).first().evaluate(async el=>{
+   assert((await page.locator(s).evaluateAll(els=>Promise.all(els.map(async el=>{
     const url=getComputedStyle(el).backgroundImage;
     if(!url.startsWith('url("data:image/'))return false;
     const im=new Image();im.src=url.slice(5,-2);await im.decode();return im.naturalWidth>0;
-   }),s);
+   })))).every(Boolean),s);
   }
   const capture=name=>page.screenshot({path:path.join(out,name+'.png'),fullPage:true,animations:'disabled'});
   const expected=JSON.parse(require('node:fs').readFileSync(path.join(out,'sources/marevo-rustore/source.json'),'utf8')).records;
