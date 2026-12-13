@@ -12,6 +12,8 @@
 
 ## Подготовка выпуска
 
+13.12.2026. По [описанию RuStore](https://www.rustore.ru/developer/blog/delta-obnovleniya-v-rustore-kak-my-dostavlyaem-tolko-izmeneniya) патчи формирует магазин без изменений в игре и без дополнительного SDK. Публикуем обычный APK. Для планирования первой установки учитываем полный размер. Для обновлений не обещаем конкретный объём трафика без проверки пары версий. При отсутствии подходящего патча, несовпадении хеша, ограничениях размера или свободного места и ошибке применения клиент скачивает полный APK.
+
 Скрипт: `E:/game-dev-team/scripts/rustore/rustore-publish.ps1`. Ключ лежит в `E:/ContrarySurvior/ContrarySurvivor/Saved/RuStoreAPIKey.txt`, скрипт его не печатает. Пакет игры по умолчанию `com.renchezlove.contrarysurvivor`.
 Запуск: `powershell -NoProfile -ExecutionPolicy Bypass -File E:/game-dev-team/scripts/rustore/rustore-publish.ps1 -Step <шаг> [параметры]`
 
