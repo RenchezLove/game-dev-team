@@ -10,7 +10,7 @@
 
 ## GitHub Pages
 
-13.12.2026. В [профиле Рината](https://t.me/Rinat_Gamedev) опубликовано «🎮 Solo Game Developer & Publisher https://renchezlove.github.io/games/». Повторный users.getFullUser подтвердил сохранение ссылки и всех 70 символов, Telegram заменил перенос строки пробелом. На дату проверки аккаунт без Premium. Перед будущей правкой сверить [лимит Telegram](https://core.telegram.org/api/config#about-length-limit-default) и результат после сохранения.
+13.12.2026. В [профиле Рината](https://t.me/Rinat_Gamedev) опубликовано «🎮 Solo Game Developer & Publisher https://renchezlove.github.io/games/». Повторный users.getFullUser подтвердил все 70 символов, Telegram заменил перенос строки пробелом. Ринат сообщил, что адрес не нажимается. В публичной веб-карточке адрес выведен простым текстом, сайт отвечает HTTP 200. [Telegram Desktop](https://github.com/telegramdesktop/tdesktop/blob/dev/Telegram/SourceFiles/info/profile/info_profile_values.cpp#L243-L264) отключает внешние ссылки в описаниях обычных личных аккаунтов без [Premium](https://telegram.org/blog/700-million-and-premium/ru). Перед рекомендацией и после правки проверять и [лимит](https://core.telegram.org/api/config#about-length-limit-default), и переход со стороны посетителя. Бесплатный вариант для обсуждения — указать канал и закрепить в нём пост со ссылкой.
 
 13.12.2026. У трёх игровых каналов по данным premium.getBoostsStatus был уровень 0, до первого уровня требовался один голос каждому. Перед настройкой [историй](https://telegram.org/blog/channel-stories/ru) и [оформления каналов](https://telegram.org/blog/posts-in-stories-and-more/ru) проверять уровень и пороги заново. Подписку и распределение голосов Ринат пока не поручал.
 
