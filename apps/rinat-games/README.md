@@ -14,6 +14,8 @@
 
 13.12.2026. У трёх игровых каналов по данным premium.getBoostsStatus был уровень 0, до первого уровня требовался один голос каждому. Перед настройкой [историй](https://telegram.org/blog/channel-stories/ru) и [оформления каналов](https://telegram.org/blog/posts-in-stories-and-more/ru) проверять уровень и пороги заново. Подписку и распределение голосов Ринат пока не поручал.
 
+13.12.2026. Годовой тариф 1 990 ₽ получен через help.getPremiumPromo, не из счёта на оплату. Для [официального бота](https://telegram.org/faq_premium) уточнять цену по счёту в Telegram Desktop. [Редакция vc.ru](https://vc.ru/telegram/3315006-problemy-s-oplatoy-podpiski-premium-v-telegram) 11 декабря подтвердила успешные платежи картами трёх банков РФ. Оплата конкретной картой Рината не проверялась.
+
 13.12.2026 Ринат поручил опубликовать [сайт](https://renchezlove.github.io/games/) в отдельном [репозитории](https://github.com/RenchezLove/games). Ветка main, корень, первая версия 661fc603. В папке E:\Publisher\RinatGames находится подпапка pages с отдельным Git. Не заменять её репозиторием игры. Изменения в main обновляют публичный сайт.
 
 Из E:\game-dev-team\apps\rinat-games запустить node pages.cjs с доступным sharp, затем node pages-check.cjs с Playwright и Chrome. Шрифты WOFF2 готовит Python с fonttools и brotli из E:\Publisher\RinatGames\font-tools. Веб-версия использует WebP, уменьшенную копию портрета и загружает галереи по запросу. До отправки просмотреть список файлов в pages, включая устаревшие изображения. После разрешённого обновления сверить хеши Git и выполнить node pages-check.cjs --live. [Настройка публикации GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
