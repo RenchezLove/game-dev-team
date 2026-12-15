@@ -42,6 +42,7 @@ reports/Agents/gl_heartbeat_status.txt
 
 # Секреты — НИКОГДА не коммитить (ADR-013)
 keys/
+/.private/
 # личные контакты/реквизиты Рината — только на диске, репозиторий команды публикуется на GitHub
 *.local.md
 __pycache__/
