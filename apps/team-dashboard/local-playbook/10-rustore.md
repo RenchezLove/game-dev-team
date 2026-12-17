@@ -1,5 +1,9 @@
 # RuStore
 
+## Первые оценки игры
+
+Проверено 17.12.2026 для Orbital Run. Число оценок проверять по [totalRatings](https://www.rustore.ru/help/work-with-rustore-api/api-feedback-process/get-app-rating), включая оценки без текста. По [справке RuStore](https://www.rustore.ru/help/users/app-management/monetization-and-statistics) общий рейтинг становится публичным с пяти оценок. Отдельный отзыв может быть опубликован раньше. [Пункт 8.2](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps) запрещает публикацию нескольких приложений с минимальными отличиями. Не рекомендовать выпуск копии ради сброса рейтинга. Для [ответа на отзыв](https://www.rustore.ru/help/work-with-rustore-api/api-feedback-process/feedback-answer) проверять [статус ответа](https://www.rustore.ru/help/work-with-rustore-api/api-feedback-process/get-feedback-status) после отправки. MODERATION означает проверку, PUBLISHED подтверждает публикацию.
+
 ## Очередь всего аккаунта
 
 Решение Рината от 12.12.2026 по опыту работы с этим аккаунтом — только одна игра на проверке за раз. Применяется и к советам о выпуске, и к действиям через API или консоль. Общий лимит для всех аккаунтов из этого не следует.
