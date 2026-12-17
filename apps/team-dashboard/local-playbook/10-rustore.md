@@ -2,6 +2,8 @@
 
 ## Первые оценки игры
 
+17.12.2026 при одной оценке [страница Orbital Run](https://www.rustore.ru/catalog/app/com.renchezlove.orbitalrun) показала «Нет оценок» в карточке, но 1,0★ в заголовке вкладки. Отзыв и ответ были доступны публично. При проверке видимости рейтинга сверять отдельно карточку, заголовок страницы и список отзывов.
+
 Проверено 17.12.2026 для Orbital Run. Число оценок проверять по [totalRatings](https://www.rustore.ru/help/work-with-rustore-api/api-feedback-process/get-app-rating), включая оценки без текста. По [справке RuStore](https://www.rustore.ru/help/users/app-management/monetization-and-statistics) общий рейтинг становится публичным с пяти оценок. Отдельный отзыв может быть опубликован раньше. [Пункт 8.2](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps) запрещает публикацию нескольких приложений с минимальными отличиями. Не рекомендовать выпуск копии ради сброса рейтинга. Для [ответа на отзыв](https://www.rustore.ru/help/work-with-rustore-api/api-feedback-process/feedback-answer) проверять [статус ответа](https://www.rustore.ru/help/work-with-rustore-api/api-feedback-process/get-feedback-status) после отправки. MODERATION означает проверку, PUBLISHED подтверждает публикацию.
 
 ## Очередь всего аккаунта
